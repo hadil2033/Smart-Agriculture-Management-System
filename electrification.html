@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Électrification - DSA Guelma</title>
+    <link rel="stylesheet" href="electrification.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Nouvelle barre de navigation principale -->
+        <header class="main-header">
+            <div class="logo-container">
+                <div class="logo">DSA</div>
+                <div class="logo-text">Direction des Services Agricoles - Wilaya de Guelma</div>
+            </div>
+        </header>
+
+        <!-- Nouvelle barre de navigation secondaire -->
+        <nav class="main-nav">
+            <div class="nav-links">
+                <a href="dsa-dashboard.html" class="nav-link">TABLEAU DE BORD</a>
+                <a href="projects.html" class="nav-link">PROJETS AGRICOLES</a>
+                <a href="investissement.html" class="nav-link">INVESTISSEMENT</a>
+                <a href="electrification.html" class="nav-link active">ÉLECTRIFICATION</a>
+                <a href="parametres.html" class="nav-link">PARAMÈTRES</a>
+            </div>
+            <div class="nav-actions">
+                <a href="#" class="nav-action">
+                    <i class="fas fa-user-circle"></i> Admin
+                </a>
+            </div>
+        </nav>
+
+        <main class="app-main">
+            <section class="filters-section">
+                <div class="subdivision-selector">
+                    <label for="subdivision"><i class="fas fa-map-marked-alt"></i> Daïra :</label>
+                    <select id="subdivision" class="form-control">
+                        <option value="">Toutes les daïras</option>
+                        <option>Bouchegouf</option>
+                        <option>Oued Zenati</option>
+                        <option>Héliopolis</option>
+                        <option>Aïn Makhlouf</option>
+                        <option>Oued Cheham</option>
+                    </select>
+                </div>
+
+                <div class="project-type">
+                    <label for="type"><i class="fas fa-project-diagram"></i> Type d'installation :</label>
+                    <select id="type" class="form-control">
+                        <option value="">Tous les types</option>
+                        <option>Puits profond</option>
+                        <option>Forage</option>
+                        <option>Étable</option>
+                        <option>Entrepôt</option>
+                    </select>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" placeholder="Rechercher un projet...">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+
+                <button class="btn btn-primary" id="new-project-btn">
+                    <i class="fas fa-plus"></i> Nouveau Projet
+                </button>
+            </section>
+            
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-solar-panel"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Projets achevés</h3>
+                        <p class="stat-value">42</p>
+                        <p class="stat-info">+15% vs 2023</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Projets en cours</h3>
+                        <p class="stat-value">28</p>
+                        <p class="stat-info">72% en avancement</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-battery-three-quarters"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Ménages raccordés</h3>
+                        <p class="stat-value">12,450</p>
+                        <p class="stat-info">Couverture 92%</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Km de réseau</h3>
+                        <p class="stat-value">245 km</p>
+                        <p class="stat-info">+35 km en 2024</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-bar">
+                <h2><i class="fas fa-bolt"></i> Projets d'Électrification</h2>
+                <div class="action-buttons">
+                    <button class="btn btn-outline" id="map-view-btn">
+                        <i class="fas fa-map-marked-alt"></i> Vue Carte
+                    </button>
+                    <button class="btn btn-outline" id="export-btn">
+                        <i class="fas fa-file-export"></i> Exporter
+                    </button>
+                </div>
+            </div>
+
+            <section class="projects-section">
+                <div class="projects-table-container">
+                    <table class="projects-table">
+                        <thead>
+                            <tr>
+                                <th>N° Projet</th>
+                                <th>Intitulé</th>
+                                <th>Localité</th>
+                                <th>Type</th>
+                                <th>Budget (DA)</th>
+                                <th>Avancement</th>
+                                <th>Bénéficiaires</th>
+                                <th>Date fin</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projects-table-body">
+                            <!-- Les projets seront chargés dynamiquement ici -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div class="modal-overlay hidden" id="project-details-modal">
+                <div class="modal-content">
+                    <!-- Les détails seront chargés dynamiquement -->
+                    <button class="close-modal">&times;</button>
+                </div>
+            </div>
+
+            <div class="modal-overlay hidden" id="new-project-modal">
+                <div class="modal-content large-modal">
+                  <button class="close-modal">&times;</button>
+                  
+                  <h2><i class="fas fa-bolt"></i> Nouveau Projet d'Électrification</h2>
+                  
+                  <form id="project-form" class="form-container">
+                    <!-- Section 1: Informations de base -->
+                    <div class="form-section">
+                      <h3><i class="fas fa-info-circle"></i> Informations du Projet</h3>
+                      
+                      <div class="form-grid">
+                        <div class="form-group">
+                          <label for="project-title">Intitulé du projet*</label>
+                          <input type="text" id="project-title" required placeholder="Ex: Électrification rurale Oued Zenati">
+                        </div>
+                        
+                        <div class="form-group">
+                          <label for="project-code">Code projet</label>
+                          <input type="text" id="project-code" readonly value="Généré automatiquement">
+                        </div>
+                      </div>
+                      
+                      <div class="form-grid">
+                        <div class="form-group">
+                          <label for="project-location">Localisation*</label>
+                          <select id="project-location" required>
+                            <option value="">Sélectionner une daïra</option>
+                            <option>Guelma</option>
+                            <option>Bouchegouf</option>
+                            <option>Oued Zenati</option>
+                            <option>Héliopolis</option>
+                            <option>Aïn Makhlouf</option>
+                          </select>
+                        </div>
+                        
+                        <div class="form-group">
+                          <label for="project-address">Adresse précise</label>
+                          <input type="text" id="project-address" placeholder="Coordonnées GPS ou adresse">
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- Section 2: Caractéristiques techniques -->
+                    <div class="form-section">
+                      <h3><i class="fas fa-cogs"></i> Caractéristiques Techniques</h3>
+                      
+                      <div class="form-grid">
+                        <div class="form-group">
+                          <label for="project-type">Type d'installation*</label>
+                          <select id="project-type" required>
+                            <option value="">Sélectionner...</option>
+                            <option>Puits profond</option>
+                            <option>Forage</option>
+                            <option>Étable agricole</option>
+                            <option>Entrepôt</option>
+                            <option>Habitation</option>
+                          </select>
+                        </div>
+                        
+                        <div class="form-group">
+                          <label for="project-power">Puissance (kVA)</label>
+                          <input type="number" id="project-power" min="1" placeholder="Ex: 30">
+                        </div>
+                      </div>
+                      
+                      <div class="form-group">
+                        <label for="project-description">Description technique</label>
+                        <textarea id="project-description" rows="3" placeholder="Détails sur l'installation..."></textarea>
+                      </div>
+                    </div>
+                    
+                    <!-- Section 3: Financement -->
+                    <div class="form-section">
+                      <h3><i class="fas fa-money-bill-wave"></i> Financement</h3>
+                      
+                      <div class="form-grid">
+                        <div class="form-group">
+                          <label for="project-budget">Budget alloué (DA)*</label>
+                          <input type="number" id="project-budget" required min="0" placeholder="Montant en dinars">
+                        </div>
+                        
+                        <div class="form-group">
+                          <label for="project-funding">Source de financement</label>
+                          <select id="project-funding">
+                            <option value="APC">APC</option>
+                            <option value="Etat">État</option>
+                            <option value="PND">PND</option>
+                            <option value="Autre">Autre</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- Section 4: Bénéficiaires -->
+                    <div class="form-section">
+                      <h3><i class="fas fa-users"></i> Bénéficiaires</h3>
+                      
+                      <div class="form-grid">
+                        <div class="form-group">
+                          <label for="project-beneficiaries">Nombre de ménages*</label>
+                          <input type="number" id="project-beneficiaries" required min="1" placeholder="Ex: 25">
+                        </div>
+                        
+                        <div class="form-group">
+                          <label for="project-beneficiary-list">Liste des bénéficiaires</label>
+                          <input type="file" id="project-beneficiary-list" accept=".pdf,.doc,.docx">
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- Section 5: Calendrier -->
+                    <div class="form-section">
+                      <h3><i class="fas fa-calendar-alt"></i> Calendrier</h3>
+                      
+                      <div class="form-grid">
+                        <div class="form-group">
+                          <label for="project-start">Date de début*</label>
+                          <input type="date" id="project-start" required>
+                        </div>
+                        
+                        <div class="form-group">
+                          <label for="project-end">Date de fin prévue*</label>
+                          <input type="date" id="project-end" required>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- Boutons de soumission -->
+                    <div class="form-actions">
+                      <button type="button" class="btn btn-cancel" id="cancel-project">
+                        <i class="fas fa-times"></i> Annuler
+                      </button>
+                      
+                      <button type="submit" class="btn btn-submit">
+                        <i class="fas fa-save"></i> Enregistrer le projet
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+            <div class="modal-overlay hidden" id="map-modal">
+                <div class="modal-content" style="padding: 0;">
+                    <button class="close-modal">&times;</button>
+                    <div id="map-container" style="height: 80vh; width: 100%; border-radius: 0 0 10px 10px;"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Chargement de l'API Google Maps -->
+   <!-- Chargement de l'API Google Maps -->
+<script>
+  let map;
+  let markers = [];
+  
+  function initMap() {
+      // Coordonnées centrées sur Guelma
+      const guelma = { lat: 36.4621, lng: 7.4261 };
+      
+      // Créer la carte
+      map = new google.maps.Map(document.getElementById("map-container"), {
+          zoom: 10,
+          center: guelma,
+          mapTypeId: "terrain",
+          gestureHandling: "cooperative"
+      });
+      
+      // Charger les marqueurs des projets
+      loadProjectMarkers();
+  }
+  
+  function loadProjectMarkers() {
+      // Cette fonction sera appelée depuis electrification.js
+      // après que les données des projets soient chargées
+      if (window.loadProjectMarkersCallback) {
+          window.loadProjectMarkersCallback();
+      }
+  }
+  
+  function showMapError() {
+      const mapContainer = document.getElementById('map-container');
+      if (mapContainer) {
+          mapContainer.innerHTML = `
+              <div class="map-error">
+                  <i class="fas fa-exclamation-triangle"></i>
+                  <p>Impossible de charger Google Maps</p>
+                  <button onclick="loadGoogleMaps()" class="btn btn-primary">
+                      <i class="fas fa-sync-alt"></i> Réessayer
+                  </button>
+              </div>
+          `;
+      }
+  }
+  
+  function loadGoogleMaps() {
+      // Vérifier si l'API est déjà chargée
+      if (window.google && window.google.maps) {
+          initMap();
+          return;
+      }
+      
+      const script = document.createElement('script');
+      script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyALlweVB5knN_mcAs2e1mbun2duMoS4-7I&callback=initMap`;
+      script.async = true;
+      script.defer = true;
+      script.onerror = () => {
+          console.error("Erreur de chargement de Google Maps");
+          showMapError();
+      };
+      document.head.appendChild(script);
+  }
+  function loadInvestmentMarkers() {
+    // Cette fonction sera appelée depuis electrification.js
+    if (window.loadInvestmentMarkersCallback) {
+        window.loadInvestmentMarkersCallback();
+    }
+}
+  
+  // Charger Google Maps au démarrage
+  document.addEventListener('DOMContentLoaded', loadGoogleMaps);
+</script>
+    <script src="electrification.js"></script>
+</body>
+</html>

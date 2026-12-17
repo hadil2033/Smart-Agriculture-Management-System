@@ -1,0 +1,102 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stats - Wilaya de Guelma</title>
+    <link rel="stylesheet" href="stats.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="stats-container">
+        <div class="stats-header">
+            <h2><i class="fas fa-chart-bar"></i> Tableau de Bord Statistique</h2>
+            <div class="period-selector">
+                <select class="form-control" id="stats-year">
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                </select>
+                <button class="btn btn-outline">
+                    <i class="fas fa-download"></i> Exporter
+                </button>
+            </div>
+        </div>
+        <div class="kpi-cards">
+            <div class="kpi-card primary">
+                <div class="kpi-value" id="projets_actifs">0</div>
+                <div class="kpi-label">Projets Actifs</div>
+                <div class="kpi-trend" id="projets_actifs_trend"><i class="fas fa-minus"></i> Stable</div>
+            </div>
+            <div class="kpi-card success">
+                <div class="kpi-value" id="da_engages">0M</div>
+                <div class="kpi-label">DA Engagés</div>
+                <div class="kpi-trend" id="da_engages_trend"><i class="fas fa-minus"></i> Stable</div>
+            </div>
+            <div class="kpi-card warning">
+                <div class="kpi-value" id="taux_realisation">0%</div>
+                <div class="kpi-label">Taux Réalisation</div>
+                <div class="kpi-trend" id="taux_realisation_trend"><i class="fas fa-minus"></i> Stable</div>
+            </div>
+            <div class="kpi-card danger">
+                <div class="kpi-value" id="projets_retard">0</div>
+                <div class="kpi-label">Projets En Retard</div>
+                <div class="kpi-trend" id="projets_retard_trend"><i class="fas fa-minus"></i> Stable</div>
+            </div>
+        </div>
+        <div class="main-charts">
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>Avancement des Projets par Mois</h3>
+                    <div class="chart-legend">
+                        <span class="legend-item"><i class="fas fa-square" style="color: #0056b3"></i> Planifié</span>
+                        <span class="legend-item"><i class="fas fa-square" style="color: #ffc107"></i> Réalisé</span>
+                    </div>
+                </div>
+                <canvas id="monthlyProgressChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>Répartition par Daïra</h3>
+                </div>
+                <canvas id="locationDistributionChart"></canvas>
+            </div>
+        </div>
+        <div class="secondary-charts">
+            <div class="chart-container small">
+                <div class="chart-header">
+                    <h3>Types d'Installations</h3>
+                </div>
+                <canvas id="projectTypesChart"></canvas>
+            </div>
+            <div class="chart-container small">
+                <div class="chart-header">
+                    <h3>Statut des Projets</h3>
+                </div>
+                <canvas id="projectStatusChart"></canvas>
+            </div>
+            <div class="chart-container small">
+                <div class="chart-header">
+                    <h3>Engagement Budgétaire</h3>
+                </div>
+                <canvas id="budgetChart"></canvas>
+            </div>
+        </div>
+        <div class="stats-table-container">
+            <table class="stats-table">
+                <thead>
+                    <tr>
+                        <th>Indicateur</th>
+                        <th>Valeur</th>
+                        <th>Cible</th>
+                        <th>Atteinte</th>
+                        <th>Tendance</th>
+                    </tr>
+                </thead>
+                <tbody id="indicateursTable"></tbody>
+            </table>
+        </div>
+    </div>
+    <script src="stats.js"></script>
+</body>
+</html>
